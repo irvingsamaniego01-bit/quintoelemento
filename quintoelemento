@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de áreas</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Checklist">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1526);--ink:light-dark(#131a33,#eef1ff);--soft:light-dark(#525a78,#aeb7d6);--line:light-dark(#cfd6ec,#34405f);--card:light-dark(#f1f4ff,#1a2340);--blue:#1b45c4;--sun:#ffd23f;--ok:light-dark(#14803c,#1d8a47);--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;padding:8px 12px;touch-action:manipulation}
+input{min-height:44px;width:100%;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--blue);color:#fff;padding:22px 0 20px}
+h1{font-size:32px;line-height:1.05;font-weight:700}
+.top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.top label{font-size:14px}.top input{background:#fff;color:#131a33;border:0;margin-top:4px;color-scheme:light;-webkit-appearance:none;appearance:none}
+.top label:first-child{grid-column:1/-1}
+</style>
+<header><div class="w"><h1>Checklist de áreas</h1>
+<div class="top"><label>Fecha<input type="date" id="fecha"></label><label>Hotel o lugar<input id="lugar" autocomplete="off" placeholder="Opcional"></label><label>Quién llena<input id="llena" autocomplete="off" placeholder="Opcional"></label></div></div></header>
+<style>
+.grid{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;margin-top:18px;align-items:start}
+.izq{position:sticky;top:8px;max-height:calc(100dvh - 96px);overflow-y:auto}
+.izq h2,.der h2{font-size:15px;font-weight:600;margin-bottom:8px}
+.izq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;text-align:left;padding:6px 10px;font-weight:600;overflow-wrap:anywhere}
+.izq button span:last-child{font-size:14px}
+.izq button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#131a33}
+.izq #edit{font-weight:400;font-size:14px;justify-content:center;border-style:dashed}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+.gh h3{font-size:18px;font-weight:700}.gh h3 small{font-size:14px;font-weight:400;color:var(--soft);margin-left:4px}
+.gh button{font-size:14px;padding:6px 10px}
+.g{margin-bottom:20px}
+.a{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;margin-bottom:6px;background:var(--card);border-color:var(--card);min-height:48px;line-height:1.25}
+.a small{font-size:13px;color:var(--soft);text-align:right}
+.a[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.a[aria-pressed=true] small{color:#fff}
+.a.otro{background:var(--bg);border-color:var(--ok)}
+.q{border:1.5px solid var(--ink);border-radius:10px;padding:10px;margin-bottom:8px}
+.q div{display:flex;gap:8px;margin-top:8px}.q button{flex:1}
+</style>
+<main class="w">
+<p id="aviso" role="alert" style="color:var(--red);margin-top:12px" hidden></p>
+<div class="grid"><section class="izq"><h2>Personal</h2><div id="per"></div><button id="edit" type="button">Editar lista</button></section>
+<section class="der"><h2 id="tit"></h2><div id="are"></div></section></div>
+<style>
+#ed{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 20px}
+#ed h2{font-size:20px}#ed form{display:flex;gap:8px;margin-top:10px}#ed form button{background:var(--blue);color:#fff;border-color:var(--blue)}
+#eds div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+#rep{background:var(--card);border-radius:16px;padding:18px;margin-top:8px;scroll-margin-top:12px}
+#rep h2{font-size:26px;line-height:1.1}
+#rep>p{color:var(--soft);margin-top:4px}
+.r{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border-top:1.5px solid var(--line);padding:12px 0}
+.r b{font-weight:700;overflow-wrap:anywhere}.r p{margin-bottom:4px}
+.btns{display:grid;gap:8px;margin-top:12px}
+#pdf{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;min-height:52px}
+#clr{color:var(--red);border-color:transparent;background:none}
+nav{position:fixed;inset:auto 0 0;background:var(--blue);color:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav button{background:var(--sun);color:#131a33;border:0;font-weight:600}
+</style>
+<section id="ed" hidden><h2>Lista de personal</h2><div id="eds"></div><form id="nf"><input id="nuevo" autocomplete="off" aria-label="Nombre nuevo" placeholder="Nombre nuevo"><button>Agregar</button></form></section>
+<section id="rep"><h2>Reporte del día</h2><p id="sub"></p><div id="out"></div>
+<div class="btns"><button id="pdf" type="button">Sacar PDF</button><button id="cop" type="button">Copiar para WhatsApp</button><button id="clr" type="button">Borrar lo marcado este día</button></div>
+<p id="msg" aria-live="polite" style="min-height:24px;margin-top:8px"></p>
+<textarea id="txt" readonly aria-label="Texto del reporte" hidden style="width:100%;height:180px;font:inherit"></textarea></section>
+</main>
+<nav><div class="w"><span id="tot"></span><button id="ir" type="button">Ver reporte</button></div></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='checklist-areas-v1';
+const G=[{n:'Generales',a:[['lobby','Lobby'],['lavanderia','Lavandería'],['elevadores','Elevadores'],['banos-lobby','Baños de lobby'],['banos-personal','Baños de personal']]}];
+for(let i=1;i<=6;i++)G.push({n:'Piso '+i,a:[['pasillo-'+i,'Pasillo'],['salida-'+i,'Salida de elevadores'],['sucia-'+i,'Carrito de ropa sucia'],['blancos-'+i,'Carrito de blancos y amenidades']]});
+G.push({n:'Sótanos',a:[1,2,3].map(i=>['sotano-'+i,'Salida de elevadores del sótano '+i])});
+const TOTAL=G.reduce((s,g)=>s+g.a.length,0);
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let S={people:['Susana','Angy','Carlos','Claudia','Edgar','Itzel','Jorge','Isabel','Amaya'],lugar:'',llena:'',days:{}},cur=hoy(),ult=cur,sel='Susana',ask=null,dl=null,clr=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=()=>S.days[cur]||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('aviso').hidden=false;$('aviso').textContent='Este navegador no está guardando el avance. Saca el PDF antes de cerrar la página.'}};
+const larga=()=>{const [y,m,d]=cur.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+function put(k,on){const D=S.days[cur]=S.days[cur]||{},l=(D[k]||[]).filter(n=>n!==sel);if(on)l.push(sel);if(l.length)D[k]=l;else delete D[k]}
+function datos(){const D=day(),ns=[...S.people];Object.values(D).flat().forEach(n=>ns.includes(n)||ns.push(n));
+return ns.map(n=>({n,g:G.map(g=>({n:g.n,a:g.a.filter(a=>(D[a[0]]||[]).includes(n)).map(a=>a[1])})).filter(g=>g.a.length)})).filter(p=>p.g.length)}
+const cuenta=n=>Object.values(day()).filter(l=>l.includes(n)).length;
+function draw(){
+const f=document.activeElement&&document.activeElement.id,D=day(),h=Object.keys(D).length;
+$('per').innerHTML=S.people.map((n,i)=>`<button type="button" id="p${i}" data-p="${i}" aria-pressed="${n===sel}"><span>${esc(n)}</span><span>${cuenta(n)||''}</span></button>`).join('');
+$('tit').textContent=sel?'Áreas que hizo '+sel:'Agrega a alguien a la lista';
+$('are').innerHTML=G.map((g,gi)=>{const ok=g.a.filter(a=>D[a[0]]).length;
+return `<div class="g"><div class="gh"><h3>${g.n}<small>${ok} de ${g.a.length}</small></h3>${ok<g.a.length?`<button type="button" id="t${gi}" data-t="${gi}">${ok?'Marcar lo que falta':'Marcar todo'}</button>`:''}</div>`+g.a.map(([k,n])=>{const l=D[k]||[],mio=l.includes(sel),ot=l.filter(x=>x!==sel);
+return `<button type="button" class="a${!mio&&ot.length?' otro':''}" id="a-${k}" data-k="${k}" aria-pressed="${mio}"><span>${n}</span><small>${ot.length?(mio?'con ':'')+esc(ot.join(', ')):''}${mio?' ✓':''}</small></button>`+(ask===k?`<div class="q">Ya la marcó ${esc(l.join(', '))}. ¿También la hizo ${esc(sel)}?<div><button type="button" id="si" data-si="${k}">Sí, los dos</button><button type="button" id="no" data-no="1">No</button></div></div>`:'')}).join('')+'</div>'}).join('');
+const R=datos();
+$('sub').textContent=larga()+(S.lugar?' · '+S.lugar:'')+(S.llena?' · Llenó: '+S.llena:'');
+$('out').innerHTML=R.map(p=>`<div class="r"><b>${esc(p.n)}</b><div>${p.g.map(g=>`<p><b>${g.n}:</b> ${g.a.join(', ')}</p>`).join('')}</div></div>`).join('')||'<p style="padding:14px 0">Aún no hay áreas marcadas. Elige un nombre y toca las áreas que hizo.</p>';
+$('tot').textContent=h+' de '+TOTAL+' áreas hechas';
+$('eds').innerHTML=S.people.map((n,i)=>`<div><span>${esc(n)}</span><button type="button" id="x${i}" data-x="${i}" aria-label="Quitar a ${esc(n)}">Quitar</button></div>`).join('');
+$('clr').hidden=!h;$('clr').textContent=clr?'Toca otra vez para borrar todo este día':'Borrar lo marcado este día';
+$('txt').hidden=true;
+if(f&&$(f)&&$(f)!==document.activeElement)$(f).focus({preventScroll:true})}
+const upd=()=>{clr=0;$('msg').textContent='';save();draw()};
+$('per').onclick=e=>{const b=e.target.closest('[data-p]');if(b){sel=S.people[b.dataset.p];ask=null;clr=0;draw()}};
+$('are').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;const d=b.dataset,D=day();
+if(d.t){G[d.t].a.forEach(a=>D[a[0]]||put(a[0],true));ask=null}
+else if(d.si){put(d.si,true);ask=null}
+else if(d.no)ask=null;
+else{const l=D[d.k]||[];if(l.includes(sel)){put(d.k,false);ask=null}else if(l.length)ask=ask===d.k?null:d.k;else{put(d.k,true);ask=null}}
+upd()};
+$('edit').onclick=()=>{$('ed').hidden=!$('ed').hidden;if(!$('ed').hidden)$('ed').scrollIntoView({block:'center'})};
+$('eds').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const n=S.people.splice(b.dataset.x,1)[0];if(sel===n)sel=S.people[0]||'';upd()};
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nuevo').value.trim();if(!n)return;if(!S.people.some(x=>x.toLowerCase()===n.toLowerCase()))S.people.push(n);sel=sel||n;$('nuevo').value='';upd()};
+$('fecha').onchange=e=>{cur=e.target.value||hoy();e.target.value=cur;ask=null;upd()};
+for(const k of['lugar','llena'])$(k).oninput=e=>{S[k]=e.target.value;save();draw()};
+$('ir').onclick=()=>$('rep').scrollIntoView();
+$('clr').onclick=()=>{if(!clr){clr=1;draw();return}delete S.days[cur];upd()};
+const texto=()=>'*Reporte de áreas*\n'+$('sub').textContent+'\n'+datos().map(p=>'\n*'+p.n+'*\n'+p.g.map(g=>'✅ '+g.n+': '+g.a.join(', ')).join('\n')).join('\n');
+const vacio=()=>{if(datos().length)return false;$('msg').textContent='Marca al menos un área primero.';return true};
+$('cop').onclick=async()=>{if(vacio())return;try{await navigator.clipboard.writeText(texto());$('msg').textContent='Copiado. Pégalo en el chat de WhatsApp.'}catch(e){$('txt').value=texto();$('txt').hidden=false;$('txt').select();$('msg').textContent='Mantén presionado el texto para copiarlo.'}};
+function hacer(){
+const d=new jspdf.jsPDF({unit:'mm',format:'letter'}),W=216,M=15,X=62,TW=W-M-X-6;let y=0;
+const cab=()=>{d.setFillColor(27,69,196).rect(0,0,W,30,'F');d.setTextColor(255).setFont('helvetica','bold').setFontSize(20).text('Reporte de áreas',M,14);d.setFont('helvetica','normal').setFontSize(10.5).text(d.splitTextToSize($('sub').textContent,W-2*M).slice(0,2),M,21);y=40};
+cab();
+for(const p of datos()){
+d.setFont('helvetica','normal').setFontSize(11);
+const L=p.g.map(g=>({n:g.n,t:d.splitTextToSize(g.a.join(', '),TW-24)})),alto=L.reduce((s,l)=>s+l.t.length*5+3,0)+6;
+if(y+alto>262){d.addPage();cab()}
+d.setFillColor(241,244,255).rect(M,y,X-M-3,alto,'F');d.setDrawColor(207,214,236).rect(M,y,W-2*M,alto);
+d.setTextColor(19,26,51).setFont('helvetica','bold').setFontSize(13).text(d.splitTextToSize(p.n,X-M-10),M+4,y+8);
+let z=y+7.5;d.setFontSize(11);
+for(const l of L){d.setFillColor(20,128,60).circle(X+2,z-1.4,2.2,'F');d.setDrawColor(255).setLineWidth(.5).line(X+.9,z-1.4,X+1.7,z-.6).line(X+1.7,z-.6,X+3.1,z-2.2);d.setLineWidth(.2);
+d.setTextColor(20,128,60).setFont('helvetica','bold').text(l.n,X+7,z);d.setTextColor(19,26,51).setFont('helvetica','normal').text(l.t,X+30,z,{lineHeightFactor:1.29});z+=l.t.length*5+3}
+y+=alto+4}
+const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i).setFontSize(9).setTextColor(82,90,120).text('Hoja '+i+' de '+n,W-M,272,{align:'right'})}
+return d}
+$('pdf').onclick=async()=>{if(vacio())return;const m=$('msg');
+if(!window.jspdf){m.textContent='No cargó la parte del PDF. Revisa tu internet y vuelve a abrir la página.';return}
+const nom='Reporte-areas-'+cur+'.pdf',b=hacer().output('blob');
+try{
+if(dl){await dl.save({filename:nom,data:b});m.textContent='PDF listo.'}
+else if(window.claude){m.textContent='Aquí no se puede sacar el PDF. Usa "Copiar para WhatsApp".'}
+else{const f=new File([b],nom,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom;a.click()}m.textContent='PDF listo.'}
+}catch(e){m.textContent='No se guardó el PDF. Puedes intentarlo otra vez.'}};
+document.addEventListener('visibilitychange',()=>{const h=hoy();if(!document.hidden&&h!==ult){if(cur===ult){cur=h;$('fecha').value=h;ask=null;draw()}ult=h}});
+const start=h=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.people)S={...S,...x}}catch(e){}
+if(h&&h.S){S=h.S;cur=h.cur;sel=h.sel}
+if(!S.people.includes(sel))sel=S.people[0]||'';$('fecha').value=cur;$('lugar').value=S.lugar;$('llena').value=S.llena;save();draw()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S,cur,sel}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
+}
+</script></body></html>
